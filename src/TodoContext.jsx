@@ -24,7 +24,7 @@ const TodoContextProvider = ({ children }) => {
   }
 
   const markComplete = async (id, isCompleted) => {
-    console.log("id: " + id + " ,and isCompleted: " + isCompleted);
+    console.log(`id:  ${id} ,and isCompleted: ${isCompleted}`);
 
     const { data, error } = await supabase
       .from("todo_list")
@@ -50,7 +50,7 @@ const TodoContextProvider = ({ children }) => {
       .from("todo_list")
       .delete()
       .eq("id", id);
-    if (error != null || error != undefined) {
+    if (error) {
       console.log("Error deleting task: ", error);
     } else {
       const newTodoList = todoList.filter((task) => {

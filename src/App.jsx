@@ -40,27 +40,23 @@ function App() {
 
       <p>{newTodo}</p>
       <ol>
-        {todoList.map((task) => {
-          return (
-            <div key={task.id}>
-              <li>{task.name}</li>
-              <button
-                onClick={() => {
-                  markComplete(task.id, task.isCompleted);
-                }}
-                className={!task.isCompleted ? "taskIncomplete" : "taskdone"}
-              >
-                {!task.isCompleted ? "Mark Complete" : "Undo"}
-              </button>
-              <button
-                className="deleteButton"
-                onClick={() => handleDelete(task.id)}
-              >
-                Delete
-              </button>
-            </div>
-          );
-        })}
+        {todoList.map((task) => (
+          <li key={task.id}>
+            {task.name}
+            <button
+              onClick={() => markComplete(task.id, task.isCompleted)}
+              className={!task.isCompleted ? "taskIncomplete" : "taskdone"}
+            >
+              {!task.isCompleted ? "Mark Complete" : "Undo"}
+            </button>
+            <button
+              className="deleteButton"
+              onClick={() => handleDelete(task.id)}
+            >
+              Delete
+            </button>
+          </li>
+        ))}
       </ol>
       <br />
       <h1>Footer</h1>
